@@ -6,6 +6,8 @@ import { downloadIcsEvent } from '../utils/calendar';
 export default function SaveTheDateScratch({ lang, onBurst }) {
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
+  const activePointerIdRef = useRef(null);
+  const moveCountRef = useRef(0);
   const lastPtRef = useRef(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -13,6 +15,7 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
   const ui = WEDDING_DATA.ui;
 
   useEffect(() => {
+    if (revealed) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -77,6 +80,46 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
     }
   }, [isUr, revealed, ui.scratchMe.en, ui.scratchMe.ur]);
 
+  const unlockPageScroll = () => {
+    document.body.classList.remove('locked');
+    document.documentElement.style.overflowY = 'auto';
+    document.body.style.overflowY = 'auto';
+    document.documentElement.style.touchAction = 'auto';
+    document.body.style.touchAction = 'auto';
+  };
+
+  const releaseActivePointer = () => {
+    const canvas = canvasRef.current;
+    if (canvas && activePointerIdRef.current !== null) {
+      try {
+        if (canvas.hasPointerCapture?.(activePointerIdRef.current)) {
+          canvas.releasePointerCapture(activePointerIdRef.current);
+        }
+      } catch {
+        // ignore if pointer capture already released
+      }
+    }
+    activePointerIdRef.current = null;
+    drawingRef.current = false;
+    lastPtRef.current = null;
+    moveCountRef.current = 0;
+  };
+
+  const revealDate = () => {
+    releaseActivePointer();
+    unlockPageScroll();
+    setRevealed(true);
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const rect = canvas.getBoundingClientRect();
+      onBurst?.({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        count: 38,
+      });
+    }
+  };
+
   const checkProgress = () => {
     const canvas = canvasRef.current;
     if (!canvas || revealed) return;
@@ -95,13 +138,7 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
       }
     }
     if (total > 0 && cleared / total >= 0.42) {
-      setRevealed(true);
-      const rect = canvas.getBoundingClientRect();
-      onBurst?.({
-        x: rect.left + rect.width / 2,
-        y: rect.top + rect.height / 2,
-        count: 38,
-      });
+      revealDate();
     }
   };
 
@@ -141,6 +178,8 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
   const handlePointerDown = (e) => {
     if (revealed) return;
     drawingRef.current = true;
+    activePointerIdRef.current = e.pointerId;
+    moveCountRef.current = 0;
     e.currentTarget.setPointerCapture?.(e.pointerId);
     const pt = getLocalCoords(e);
     lastPtRef.current = null;
@@ -151,12 +190,15 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
     if (!drawingRef.current || revealed) return;
     const pt = getLocalCoords(e);
     scratchAt(pt.x, pt.y);
+    moveCountRef.current += 1;
+    if (moveCountRef.current % 8 === 0) {
+      checkProgress();
+    }
   };
 
   const handlePointerUp = () => {
     if (!drawingRef.current) return;
-    drawingRef.current = false;
-    lastPtRef.current = null;
+    releaseActivePointer();
     checkProgress();
   };
 
@@ -205,7 +247,7 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="arch-card">
+          <div className={`arch-card ${revealed ? 'arch-card--revealed' : ''}`}>
             <div className="arch-clip">
               {/* Revealed Date Underneath Gold Foil */}
               <div className="arch-reveal-bg">
@@ -229,10 +271,15 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
                 className={`scratch-canvas ${
                   revealed ? 'scratch-canvas--done' : ''
                 }`}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
+                style={{
+                  touchAction: revealed ? 'auto' : 'none',
+                  pointerEvents: revealed ? 'none' : 'auto',
+                }}
+                onPointerDown={revealed ? undefined : handlePointerDown}
+                onPointerMove={revealed ? undefined : handlePointerMove}
+                onPointerUp={revealed ? undefined : handlePointerUp}
+                onPointerCancel={revealed ? undefined : handlePointerUp}
+                aria-hidden={revealed}
                 aria-label="Scratch the golden arch to reveal the wedding date"
               />
             </div>
