@@ -26,12 +26,14 @@ export default function App() {
     return () => document.body.classList.remove('locked');
   }, [isOpen]);
 
-  // Begin buffering the soundtrack immediately so playback starts with zero lag on first click.
+  // Ensure the soundtrack is buffered before click without aborting an active preload.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.85;
-    audio.load();
+    if (audio.readyState === 0) {
+      audio.load();
+    }
   }, []);
 
   const playAudioNow = () => {
@@ -83,7 +85,7 @@ export default function App() {
       {/* Background Wedding Soundtrack Extracted From Reference Video */}
       <audio
         ref={audioRef}
-        src="/music.m4a"
+        src="/music.m4a?v=2"
         loop
         preload="auto"
         playsInline
