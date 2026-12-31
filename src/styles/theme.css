@@ -1180,12 +1180,12 @@ textarea {
   line-height: 2.1;
 }
 
-/* ---------- Join Us (3 Celebration Cards) ---------- */
+/* ---------- Join Us (2 Celebration Cards) ---------- */
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-  max-width: 960px;
+  max-width: 680px;
   margin: 46px auto 0;
 }
 

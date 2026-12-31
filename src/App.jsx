@@ -20,60 +20,52 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [burstTrigger, setBurstTrigger] = useState(null);
   const audioRef = useRef(null);
-  const fadeTimerRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle('locked', !isOpen);
     return () => document.body.classList.remove('locked');
   }, [isOpen]);
 
-  const fadeAudioTo = (target, durationMs = 1200) => {
+  // Begin buffering the soundtrack immediately so playback starts with zero lag on first click.
+  useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (fadeTimerRef.current) clearInterval(fadeTimerRef.current);
-    const start = audio.volume;
-    const steps = 24;
-    let step = 0;
-    fadeTimerRef.current = setInterval(() => {
-      step++;
-      const t = step / steps;
-      audio.volume = Math.max(0, Math.min(1, start + (target - start) * t));
-      if (step >= steps) {
-        clearInterval(fadeTimerRef.current);
-        fadeTimerRef.current = null;
-      }
-    }, durationMs / steps);
+    audio.volume = 0.85;
+    audio.load();
+  }, []);
+
+  const playAudioNow = () => {
+    const audio = audioRef.current;
+    if (!audio || isMuted) return;
+    audio.volume = 0.85;
+    if (!audio.paused) {
+      setIsPlaying(true);
+      return;
+    }
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    } else {
+      setIsPlaying(true);
+    }
   };
 
   const handleOpenDoors = () => {
+    playAudioNow();
     setIsOpen(true);
-    const audio = audioRef.current;
-    if (audio && !isMuted) {
-      audio.volume = 0;
-      audio
-        .play()
-        .then(() => {
-          setIsPlaying(true);
-          fadeAudioTo(0.55, 1400);
-        })
-        .catch(() => {
-          setIsPlaying(false);
-        });
-    }
   };
 
   const toggleSound = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (isMuted || !isPlaying) {
+    if (isMuted || audio.paused) {
       setIsMuted(false);
-      audio.volume = 0;
+      audio.volume = 0.85;
       audio
         .play()
-        .then(() => {
-          setIsPlaying(true);
-          fadeAudioTo(0.55, 700);
-        })
+        .then(() => setIsPlaying(true))
         .catch(() => {});
     } else {
       setIsMuted(true);
@@ -89,7 +81,13 @@ export default function App() {
   return (
     <div className={lang === 'ur' ? 'lang-rtl' : ''}>
       {/* Background Wedding Soundtrack Extracted From Reference Video */}
-      <audio ref={audioRef} src="/music.m4a" loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src="/music.m4a"
+        loop
+        preload="auto"
+        playsInline
+      />
 
       {/* Ambient Floating Rose & Gold Petals */}
       <FloatingPetals burstTrigger={burstTrigger} />
@@ -131,6 +129,7 @@ export default function App() {
           lang={lang}
           isOpen={isOpen}
           onOpen={handleOpenDoors}
+          onStartAudio={playAudioNow}
         />
 
         <SaveTheDateScratch lang={lang} onBurst={triggerBurst} />

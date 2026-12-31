@@ -24,8 +24,8 @@ export default function RsvpAndDuas({ lang, onBurst }) {
 
   const handleRsvp = () => {
     const msg = isUr
-      ? `السلام علیکم! ہم ${WEDDING_DATA.groom.ur} اور ${WEDDING_DATA.bride.ur} کی شادی کی تقریبات (مہندی 14 جنوری، بارات 15 جنوری، ولیمہ 16 جنوری 2027) میں شرکت کی تصدیق کرتے ہیں۔ مہمانوں کی تعداد: ${guestCount}۔`
-      : `Assalamualaikum! We would love to confirm our attendance for the wedding celebrations of ${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} (Mehndi 14 Jan · Barat 15 Jan · Walima 16 Jan 2027). Guests: ${guestCount}.`;
+      ? `السلام علیکم! ہم ${WEDDING_DATA.groom.ur} اور ${WEDDING_DATA.bride.ur} کی شادی کی تقریبات (مہندی 14 جنوری، بارات 15 جنوری 2027) میں شرکت کی تصدیق کرتے ہیں۔ مہمانوں کی تعداد: ${guestCount}۔`
+      : `Assalamualaikum! We would love to confirm our attendance for the wedding celebrations of ${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} (Mehndi 14 Jan · Barat 15 Jan 2027). Guests: ${guestCount}.`;
     openWhatsApp(WEDDING_DATA.whatsappNumber, msg);
   };
 

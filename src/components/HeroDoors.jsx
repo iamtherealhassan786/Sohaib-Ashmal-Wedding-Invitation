@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 
-export default function HeroDoors({ lang, isOpen, onOpen }) {
+export default function HeroDoors({ lang, isOpen, onOpen, onStartAudio }) {
   const [pullOffset, setPullOffset] = useState(0);
   const [seamGlow, setSeamGlow] = useState(false);
   const dragStartY = useRef(null);
@@ -17,13 +17,13 @@ export default function HeroDoors({ lang, isOpen, onOpen }) {
     hasOpenedRef.current = true;
     setPullOffset(0);
     setSeamGlow(true);
-    setTimeout(() => {
-      onOpen();
-    }, 120);
+    // Start audio and open doors synchronously inside the user gesture (zero delay).
+    onStartAudio?.();
+    onOpen();
     setTimeout(() => {
       setSeamGlow(false);
       hasOpenedRef.current = false;
-    }, 1300);
+    }, 1200);
   };
 
   const handleScrollDown = () => {
@@ -38,6 +38,7 @@ export default function HeroDoors({ lang, isOpen, onOpen }) {
   const handlePointerDown = (e) => {
     if (isOpen) return;
     dragStartY.current = e.clientY;
+    onStartAudio?.();
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
