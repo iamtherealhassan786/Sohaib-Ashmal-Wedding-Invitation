@@ -7,6 +7,7 @@ import {
   OfHisSigns,
   TheFamilies,
   JoinUs,
+  TheProgramme,
   MomentsAndPlaces,
   TheVenues,
 } from './components/WeddingSections';
@@ -136,6 +137,7 @@ export default function App() {
         <OfHisSigns lang={lang} />
         <TheFamilies lang={lang} />
         <JoinUs lang={lang} />
+        <TheProgramme lang={lang} />
         <MomentsAndPlaces lang={lang} />
         <TheVenues lang={lang} />
         <RsvpAndDuas lang={lang} onBurst={triggerBurst} />

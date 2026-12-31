@@ -135,22 +135,22 @@ export const WEDDING_DATA = {
 
   programme: [
     {
-      time: '6:30 pm',
+      time: '06:00 pm',
       titleEn: 'Guests arrive, welcome drinks',
       titleUr: 'مہمانوں کی آمد اور خوش آمدید مشروبات',
     },
     {
-      time: '7:00 pm',
+      time: '07:00 pm',
       titleEn: 'Barat ceremony',
       titleUr: 'تقریبِ بارات',
     },
     {
-      time: '8:30 pm',
+      time: '08:30 pm',
       titleEn: 'Dinner is served',
       titleUr: 'عشائیہ پیش کیا جائے گا',
     },
     {
-      time: '9:45 pm',
+      time: '09:45 pm',
       titleEn: 'Photographs with the couple',
       titleUr: 'جوڑے کے ساتھ تصاویر',
     },

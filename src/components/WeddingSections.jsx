@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { X } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { downloadIcsEvent } from '../utils/calendar';
@@ -144,6 +144,77 @@ export function JoinUs({ lang }) {
               <p className="event-card__venue">{isUr ? ev.venueUr : ev.venueEn}</p>
             </motion.article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TheProgramme({ lang }) {
+  const isUr = lang === 'ur';
+  const ui = WEDDING_DATA.ui;
+  const listRef = useRef(null);
+  const items = WEDDING_DATA.programme;
+  const [activeIndex, setActiveIndex] = useState(2);
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 78%', 'end 52%'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const reached = Math.round(v * (items.length - 1));
+    setActiveIndex(Math.max(0, Math.min(items.length - 1, reached)));
+  });
+
+  return (
+    <section className="section section--ivory-soft" id="programme">
+      <div className="section__inner">
+        <motion.div {...fadeUp}>
+          <p className="eyebrow">
+            {isUr ? ui.programmeEyebrow.ur : ui.programmeEyebrow.en}
+          </p>
+          <h2 className="section-heading">
+            {isUr ? ui.programmeTitle.ur : ui.programmeTitle.en}
+          </h2>
+        </motion.div>
+
+        <div className="programme-list" ref={listRef}>
+          {items.map((row, idx) => {
+            const isActive = idx <= activeIndex;
+            const isLast = idx === items.length - 1;
+            const segLit = idx < activeIndex;
+
+            return (
+              <motion.div
+                key={row.time}
+                className="programme-row"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55, delay: idx * 0.07 }}
+              >
+                <p className="programme-time">{row.time}</p>
+                <div className="programme-axis" aria-hidden="true">
+                  {!isLast && (
+                    <span
+                      className={`programme-seg ${
+                        segLit ? 'programme-seg--lit' : ''
+                      }`}
+                    />
+                  )}
+                  <span
+                    className={`programme-dot ${
+                      isActive ? 'programme-dot--active' : 'programme-dot--idle'
+                    }`}
+                  />
+                </div>
+                <p className="programme-title">
+                  {isUr ? row.titleUr : row.titleEn}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

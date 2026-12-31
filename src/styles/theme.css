@@ -1317,9 +1317,24 @@ textarea {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 28px 1.85fr;
-  align-items: center;
+  align-items: stretch;
   gap: 14px;
+  padding: 0;
+}
+
+.programme-time,
+.programme-title {
   padding: 15px 0;
+  display: flex;
+  align-items: center;
+}
+
+.programme-time {
+  justify-content: flex-end;
+}
+
+.lang-rtl .programme-time {
+  justify-content: flex-start;
 }
 
 .programme-row::before {
@@ -1334,28 +1349,25 @@ textarea {
 
 .programme-axis {
   position: relative;
-  height: 100%;
+  align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.programme-axis-line {
+.programme-seg {
   position: absolute;
-  top: -16px;
-  bottom: -16px;
+  top: 50%;
   left: 50%;
   width: 1.5px;
+  height: 100%;
   transform: translateX(-50%);
-  background: var(--line-programme);
+  background: #dfd0b1;
+  transition: background 0.35s ease;
 }
 
-.programme-row:first-child .programme-axis-line {
-  top: 50%;
-}
-
-.programme-row:last-child .programme-axis-line {
-  bottom: 50%;
+.programme-seg--lit {
+  background: #5c1d28;
 }
 
 .programme-dot {
@@ -1364,8 +1376,19 @@ textarea {
   width: 11px;
   height: 11px;
   border-radius: 999px;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.programme-dot--active {
   background: #ad8448;
-  box-shadow: 0 0 0 5px rgba(200, 162, 88, 0.28);
+  border: 1.5px solid #ad8448;
+  box-shadow: 0 0 0 6px rgba(200, 162, 88, 0.28);
+}
+
+.programme-dot--idle {
+  background: var(--bg-ivory-soft);
+  border: 1.5px solid #b59150;
+  box-shadow: none;
 }
 
 .programme-time {
