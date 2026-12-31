@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { X } from 'lucide-react';
+import { MapPin, X } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { downloadIcsEvent } from '../utils/calendar';
 
@@ -142,6 +142,15 @@ export function JoinUs({ lang }) {
                 {isUr ? ev.dateDisplayUr : ev.dateDisplayEn}
               </p>
               <p className="event-card__venue">{isUr ? ev.venueUr : ev.venueEn}</p>
+              <a
+                href={ev.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-maroon event-card__loc-btn"
+              >
+                <MapPin size={13} aria-hidden="true" />
+                <span>{isUr ? ui.directionsBtn.ur : ui.directionsBtn.en}</span>
+              </a>
             </motion.article>
           ))}
         </div>
@@ -374,9 +383,19 @@ export function TheVenues({ lang }) {
             </p>
 
             <div className="venue-actions">
+              <a
+                href={activeEvent.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-maroon"
+                style={{ textDecoration: 'none' }}
+              >
+                <MapPin size={13} aria-hidden="true" />
+                <span>{isUr ? ui.directionsBtn.ur : ui.directionsBtn.en}</span>
+              </a>
               <button
                 type="button"
-                className="btn-maroon"
+                className="btn-outline"
                 onClick={handleAddCalendar}
               >
                 {isUr ? ui.calendarBtn.ur : ui.calendarBtn.en}

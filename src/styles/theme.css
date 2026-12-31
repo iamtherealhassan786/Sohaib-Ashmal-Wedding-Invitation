@@ -1304,6 +1304,14 @@ textarea {
   text-transform: none;
 }
 
+.event-card__loc-btn {
+  margin-top: 14px;
+  padding: 10px 20px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+}
+
 /* ---------- The Programme (Barat Day Timeline) ---------- */
 .programme-list {
   position: relative;
