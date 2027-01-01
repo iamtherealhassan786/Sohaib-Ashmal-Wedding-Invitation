@@ -307,8 +307,8 @@ export const WEDDING_DATA = {
     },
     footerTitle: { en: 'Jazakum Allah', ur: 'جزاکم اللہ' },
     footerText: {
-      en: 'With love and duas from the families of\nMr. & Mrs. Asghar Gill and Mr. & Mrs. Javed Gill',
-      ur: 'مسٹر اینڈ مسز اصغر گل اور مسٹر اینڈ مسز جاوید گل کے\nخاندانوں کی محبت اور دعاؤں کے ساتھ',
+      en: "With love, blessings, and heartfelt duas\nfor our beloved daughter's blessed marriage\n— Mr. & Mrs. Javed Gill & family",
+      ur: 'ہماری پیاری بیٹی کی شادی کے اس بابرکت موقع پر\nدل کی گہرائیوں سے محبتوں، برکتوں اور دعاؤں کے ساتھ\nمنجانب: مسٹر اینڈ مسز جاوید گل اور اہلِ خانہ',
     },
   },
 };
