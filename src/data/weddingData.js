@@ -25,8 +25,8 @@ export const WEDDING_DATA = {
   },
 
   familyIntro: {
-    en: 'The Gill families\ninvite you to celebrate the\nwedding of',
-    ur: 'گل خاندان آپ کو\nشادی کی خوشیوں میں شرکت کی\nدعوت دیتے ہیں',
+    en: 'With love, blessings, and heartfelt duas,\nMrs. Javed Gill invites you\nto celebrate the marriage of',
+    ur: 'محبت، برکتوں اور دل کی گہرائیوں سے دعاؤں کے ساتھ\nمسز جاوید گل آپ کو\nشادی کی خوشیوں میں شرکت کی دعوت دیتی ہیں',
   },
 
   locationFull: 'Bismillah Homes, Sargodha',
@@ -293,8 +293,8 @@ export const WEDDING_DATA = {
     duaEyebrow: { en: 'LEAVE A BLESSING', ur: 'دعاؤں کا تحفہ' },
     duaTitle: { en: 'Send your duas', ur: 'اپنی دعائیں بھیجیں' },
     duaPlaceholder: {
-      en: 'Write your dua for Sohaib & Ashmal...',
-      ur: 'صہیب اور اشمل کے لیے اپنی دعا لکھیں...',
+      en: 'Write your dua for Ashmal & Sohaib...',
+      ur: 'اشمل اور صہیب کے لیے اپنی دعا لکھیں...',
     },
     tapLove: { en: 'tap to send love', ur: 'محبت بھیجنے کے لیے دبائیں' },
     duaBtn: {
@@ -307,8 +307,8 @@ export const WEDDING_DATA = {
     },
     footerTitle: { en: 'Jazakum Allah', ur: 'جزاکم اللہ' },
     footerText: {
-      en: "With love, blessings, and heartfelt duas\nfor our beloved daughter's blessed marriage\n— Mr. & Mrs. Javed Gill & family",
-      ur: 'ہماری پیاری بیٹی کی شادی کے اس بابرکت موقع پر\nدل کی گہرائیوں سے محبتوں، برکتوں اور دعاؤں کے ساتھ\nمنجانب: مسٹر اینڈ مسز جاوید گل اور اہلِ خانہ',
+      en: "With boundless love, blessings, and heartfelt duas\nfor our beloved daughter Ashmal's blessed marriage,\nyour presence and prayers mean the world to us.\n— Mrs. Javed Gill",
+      ur: 'اپنی پیاری بیٹی اشمل کی شادی کے اس بابرکت موقع پر\nبے پناہ محبت، برکتوں اور دل کی گہرائیوں سے دعاؤں کے ساتھ،\nآپ کی تشریف آوری اور دعائیں ہمارے لیے قیمتی ہیں۔\n— مسز جاوید گل',
     },
   },
 };

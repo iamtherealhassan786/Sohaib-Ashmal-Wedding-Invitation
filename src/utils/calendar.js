@@ -12,13 +12,13 @@ function escapeIcsText(str) {
 }
 
 export function downloadIcsEvent({ title, description, location, startIso, endIso, filename }) {
-  const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}@sohaib-ashmal-wedding`;
+  const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}@ashmal-sohaib-wedding`;
   const now = toIcsDate(new Date().toISOString());
 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Sohaib & Ashmal//Wedding Invite//EN',
+    'PRODID:-//Ashmal & Sohaib//Wedding Invite//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -39,7 +39,7 @@ export function downloadIcsEvent({ title, description, location, startIso, endIs
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = filename || 'sohaib-ashmal-wedding.ics';
+  link.download = filename || 'ashmal-sohaib-wedding.ics';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

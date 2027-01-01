@@ -84,21 +84,21 @@ export function TheFamilies({ lang }) {
         <motion.div className="families-card" {...fadeUp}>
           <p className="families-intro">{isUr ? familyIntro.ur : familyIntro.en}</p>
 
-          <p className="family-name">{isUr ? groom.fullUr : groom.fullEn}</p>
-          <p className="family-label">
-            {isUr ? groom.parentLabelUr : groom.parentLabelEn}
-          </p>
-          <p className="family-parent">{isUr ? groom.parentUr : groom.parentEn}</p>
-
-          <span className="family-amp" aria-hidden="true">
-            &amp;
-          </span>
-
           <p className="family-name">{isUr ? bride.fullUr : bride.fullEn}</p>
           <p className="family-label">
             {isUr ? bride.parentLabelUr : bride.parentLabelEn}
           </p>
           <p className="family-parent">{isUr ? bride.parentUr : bride.parentEn}</p>
+
+          <span className="family-amp" aria-hidden="true">
+            &amp;
+          </span>
+
+          <p className="family-name">{isUr ? groom.fullUr : groom.fullEn}</p>
+          <p className="family-label">
+            {isUr ? groom.parentLabelUr : groom.parentLabelEn}
+          </p>
+          <p className="family-parent">{isUr ? groom.parentUr : groom.parentEn}</p>
         </motion.div>
       </div>
     </section>
@@ -322,12 +322,12 @@ export function TheVenues({ lang }) {
 
   const handleAddCalendar = () => {
     downloadIcsEvent({
-      title: `${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} — ${activeEvent.nameEn}`,
-      description: `${activeEvent.nameEn} celebration of ${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en}.`,
+      title: `${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en} — ${activeEvent.nameEn}`,
+      description: `${activeEvent.nameEn} celebration of ${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en}.`,
       location: activeEvent.venueEn,
       startIso: activeEvent.startIso,
       endIso: activeEvent.endIso,
-      filename: `sohaib-ashmal-${activeEvent.id}.ics`,
+      filename: `ashmal-sohaib-${activeEvent.id}.ics`,
     });
   };
 

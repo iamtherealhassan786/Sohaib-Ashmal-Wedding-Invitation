@@ -94,13 +94,13 @@ export default function HeroDoors({ lang, isOpen, onOpen, onStartAudio }) {
 
           <div className="hero-names">
             <motion.h1 className="hero-name" {...revealItem(0.8)}>
-              {isUr ? WEDDING_DATA.groom.ur : WEDDING_DATA.groom.en}
+              {isUr ? WEDDING_DATA.bride.ur : WEDDING_DATA.bride.en}
             </motion.h1>
             <motion.span className="hero-amp" {...revealItem(0.95)}>
               &amp;
             </motion.span>
             <motion.h1 className="hero-name" {...revealItem(1.06)}>
-              {isUr ? WEDDING_DATA.bride.ur : WEDDING_DATA.bride.en}
+              {isUr ? WEDDING_DATA.groom.ur : WEDDING_DATA.groom.en}
             </motion.h1>
           </div>
 

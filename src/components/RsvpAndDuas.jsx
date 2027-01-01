@@ -24,8 +24,8 @@ export default function RsvpAndDuas({ lang, onBurst }) {
 
   const handleRsvp = () => {
     const msg = isUr
-      ? `السلام علیکم! ہم ${WEDDING_DATA.groom.ur} اور ${WEDDING_DATA.bride.ur} کی شادی کی تقریبات (مہندی 14 جنوری، بارات 15 جنوری 2027) میں شرکت کی تصدیق کرتے ہیں۔ مہمانوں کی تعداد: ${guestCount}۔`
-      : `Assalamualaikum! We would love to confirm our attendance for the wedding celebrations of ${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} (Mehndi 14 Jan · Barat 15 Jan 2027). Guests: ${guestCount}.`;
+      ? `السلام علیکم! ہم ${WEDDING_DATA.bride.ur} اور ${WEDDING_DATA.groom.ur} کی شادی کی تقریبات (مہندی 14 جنوری، بارات 15 جنوری 2027) میں شرکت کی تصدیق کرتے ہیں۔ مہمانوں کی تعداد: ${guestCount}۔`
+      : `Assalamualaikum! We would love to confirm our attendance for the wedding celebrations of ${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en} (Mehndi 14 Jan · Barat 15 Jan 2027). Guests: ${guestCount}.`;
     openWhatsApp(WEDDING_DATA.whatsappNumber, msg);
   };
 
@@ -51,8 +51,8 @@ export default function RsvpAndDuas({ lang, onBurst }) {
       duaText.trim() ||
       (isUr ? WEDDING_DATA.duaChips[0].ur : WEDDING_DATA.duaChips[0].en);
     const msg = isUr
-      ? `السلام علیکم! ${WEDDING_DATA.groom.ur} اور ${WEDDING_DATA.bride.ur} کے لیے دعائیں: ${body}`
-      : `Assalamualaikum! Family & Friends (guest) here. Warm duas for ${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en}: ${body}`;
+      ? `السلام علیکم! ${WEDDING_DATA.bride.ur} اور ${WEDDING_DATA.groom.ur} کے لیے دعائیں: ${body}`
+      : `Assalamualaikum! Family & Friends (guest) here. Warm duas for ${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en}: ${body}`;
     openWhatsApp(WEDDING_DATA.whatsappNumber, msg);
   };
 
@@ -203,8 +203,8 @@ export default function RsvpAndDuas({ lang, onBurst }) {
         </p>
         <p className="footer-meta">
           {isUr
-            ? 'صہیب اور اشمل · سرگودھا، پاکستان'
-            : `${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} · ${WEDDING_DATA.locationShort}`}
+            ? 'اشمل اور صہیب · سرگودھا، پاکستان'
+            : `${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en} · ${WEDDING_DATA.locationShort}`}
         </p>
       </footer>
     </>

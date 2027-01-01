@@ -205,12 +205,12 @@ export default function SaveTheDateScratch({ lang, onBurst }) {
   const handleSaveDate = () => {
     const barat = WEDDING_DATA.events[1];
     downloadIcsEvent({
-      title: `${WEDDING_DATA.groom.en} & ${WEDDING_DATA.bride.en} — Barat`,
-      description: `Wedding celebrations of ${WEDDING_DATA.groom.en} (Son of ${WEDDING_DATA.groom.parentEn}) and ${WEDDING_DATA.bride.en} (Daughter of ${WEDDING_DATA.bride.parentEn}).`,
+      title: `${WEDDING_DATA.bride.en} & ${WEDDING_DATA.groom.en} — Barat`,
+      description: `Wedding celebrations of ${WEDDING_DATA.bride.en} (Daughter of ${WEDDING_DATA.bride.parentEn}) and ${WEDDING_DATA.groom.en} (Son of ${WEDDING_DATA.groom.parentEn}).`,
       location: barat.venueEn,
       startIso: barat.startIso,
       endIso: barat.endIso,
-      filename: 'sohaib-ashmal-barat.ics',
+      filename: 'ashmal-sohaib-barat.ics',
     });
   };
 

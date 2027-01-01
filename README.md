@@ -1,4 +1,4 @@
-# Sohaib & Ashmal — Wedding Invitation
+# Ashmal & Sohaib — Wedding Invitation
 
 A digital wedding invitation built with **React + Vite**, inspired by the *Sunset Courtyard* Mughal aesthetic.
 
